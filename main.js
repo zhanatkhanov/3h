@@ -149,7 +149,12 @@ document.addEventListener('DOMContentLoaded', () => {
       dialog.close()
       return
     }
-    if (event.key === 'Enter' && event.target === input) results.firstElementChild?.click()
+    if (event.key === 'Enter' && event.target === input && !event.isComposing) {
+      // Avoid a second activation after focus moves to the matching summary.
+      event.preventDefault()
+      results.firstElementChild?.click()
+      return
+    }
     if (!['ArrowUp','ArrowDown'].includes(event.key)) return
     event.preventDefault()
     const items = [input,...results.children]
