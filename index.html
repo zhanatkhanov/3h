@@ -1,224 +1,134 @@
-<!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<!doctype html>
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>zhanatkhanov - Landing</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        milk: '#F7F7F4',
-                        graphite: '#181818',
-                        accentGreen: '#00FF00',
-                        borderGray: '#E2E2DC',
-                        textMuted: '#666666'
-                    },
-                    fontFamily: {
-                        sans: ['"TT Firs Neue"', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @font-face {
-            font-family: 'TT Firs Neue';
-            src: url('TT-Firs-Neue.ttf') format('truetype');
-            font-weight: normal;
-            font-style: normal;
-            font-display: swap;
-        }
-        
-        body {
-            background-color: #F7F7F4;
-            color: #181818;
-            -webkit-font-smoothing: antialiased;
-            font-style: normal !important;
-            font-synthesis: none;
-        }
-        
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data:">
+  <title>Жанасыл — Telegram-боты и инженерия данных</title>
+  <meta name="description" content="Разрабатываю Telegram-ботов на Python, интегрирую API и автоматизирую сбор данных. Услуги Жанасыла, исходный код и контакт в Telegram.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="mcorev.ttf" as="font" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js"></script>
 </head>
-    </style>
-</head>
-<body class="bg-milk text-graphite selection:bg-accentBlue selection:text-white">
-    <header class="fixed top-0 left-0 w-full z-50 bg-milk/80 backdrop-blur-md border-b border-borderGray">
-        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#" class="text-lg font-semibold tracking-tight">zhanatkhanov</a>
-            <nav class="hidden md:flex items-center space-x-8 text-sm text-textMuted font-medium">
-                <a href="#about" class="hover:text-graphite transition-colors">Обо мне</a>
-                <a href="#skills" class="hover:text-graphite transition-colors">Навыки</a>
-                <a href="#projects" class="hover:text-graphite transition-colors">Проекты</a>
-                <a href="#contact" class="hover:text-graphite transition-colors">Контакты</a>
-            </nav>
-            <a href="https://t.me/pykpz" target="_blank" rel="noopener noreferrer" class="text-sm font-medium px-5 py-2.5 rounded-full border border-graphite/20 hover:border-graphite transition-all">
-                Связаться
-            </a>
+<body id="top">
+<a class="skip" href="#about">К содержанию</a>
+<header>
+  <div class="dock">
+    <button id="menu" aria-controls="links" aria-expanded="false">Меню</button>
+    <nav id="links" aria-label="Разделы">
+      <a href="#about" aria-current="location">Обо мне</a>
+      <a href="#skills">Услуги</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <button id="find" aria-label="Поиск по сайту" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <kbd>⌘ K</kbd>
+    </button>
+    <button id="theme" aria-label="Включить тёмную тему">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <section id="about" tabindex="-1">
+    <div class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="32" fill="#E2E2DC"/>
+        <path d="M6 65q3-18 26-18t26 18" fill="#181818"/>
+        <path d="M26 39v10l6 6 6-6V39" fill="#d5a181"/>
+        <path d="M17 27q-6-1-3 6l4 3c3 16 25 16 28 0l4-3q3-7-3-6V16H17" fill="#efc4a0"/>
+        <path d="M17 31q-8-17 4-21 10-10 25 1 6 4 1 19l-4-12q-8 6-22 3Z" fill="#242222"/>
+        <g stroke="#242222" fill="none" stroke-linecap="round" stroke-width="1.5">
+          <path d="M21 26q3-2 7-1m8 0q4-1 7 1M29 39q3 2 6 0"/>
+          <path d="M25 30v1m14-1v1" stroke-width="2.5"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <h1>Привет, я <span class="name">Жанасыл</span></h1>
+      <p class="lead">Я пишу Telegram-ботов на Python и автоматизирую сбор данных. Изучаю Data Engineering.</p>
+      <a class="primary" href="https://t.me/pykpx" target="_blank" rel="noopener noreferrer">Написать в Telegram <span aria-hidden="true">↗</span></a>
+      <p class="status">Открыт к заказам и стажировкам</p>
+    </div>
+  </section>
+  <section id="skills">
+    <h2>Чем могу помочь</h2>
+    <div class="sheet">
+      <article>
+        <h3>Telegram-боты</h3>
+        <p>Бот задаст клиенту вопросы, проверит ответы и отправит заявку в вашу систему.</p>
+      </article>
+      <article>
+        <h3>Сбор и обработка данных</h3>
+        <p>Соберу данные из нескольких источников и настрою обновление отчётов по расписанию.</p>
+      </article>
+      <article>
+        <h3>API и развёртывание</h3>
+        <p>Свяжу ваши сервисы через REST API и запущу приложение на сервере.</p>
+      </article>
+      <details id="stack">
+        <summary>Мой стек</summary>
+        <dl>
+          <dt>Боты</dt><dd>Python, Aiogram, TeleBot, Telethon</dd>
+          <dt>Данные</dt><dd>ETL, PostgreSQL, ClickHouse</dd>
+          <dt>Сервер</dt><dd>FastAPI, Docker, Linux, Bash</dd>
+        </dl>
+      </details>
+    </div>
+  </section>
+  <section id="projects">
+    <h2>Проекты</h2>
+    <details id="report">
+      <summary>Отчёт о заявках <small>Демо бота</small></summary>
+      <p>Выберите период, чтобы посмотреть число заявок и динамику по дням.</p>
+    <figure>
+      <figcaption>Пример отчёта бота <code>/report</code></figcaption>
+      <div class="tools">
+        <span>Новые заявки</span>
+        <div role="group" aria-label="Период отчёта" hidden id="period">
+          <button aria-pressed="true" data-range="week">7 дней</button>
+          <button aria-pressed="false" data-range="month">30 дней</button>
         </div>
-    </header>
-    
-    <main class="max-w-6xl mx-auto px-6 pt-32 md:pt-40">
-        <section class="min-h-[75vh] flex flex-col justify-center py-12 reveal">
-            <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-borderGray bg-white/50 w-fit mb-6">
-                <span class="w-2 h-2 rounded-full bg-accentGreen animate-pulse"></span>
-                <span class="text-sm font-medium tracking-wide text-textMuted">Открыт к стажировкам</span>
-            </div>
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.08] mb-8">
-                Data Engineering <br>
-                <span class="text-textMuted font-normal">& Telegram Bots</span>
-            </h1>
-            <p class="text-lg md:text-xl text-textMuted max-w-2xl font-normal leading-relaxed mb-12">
-                Привет! Я Жанасыл - студент направления Data Engineering и разработчик. В основном специализируюсь на создании Telegram-ботов, автоматизации рутины и построении пайплайнов данных.
-            </p>
-            <div class="flex flex-wrap items-center gap-4">
-                <a href="#projects" class="px-8 py-4 rounded-full bg-graphite text-white font-medium hover:bg-accentBlue transition-colors">
-                    Смотреть проекты
-                </a>
-                <a href="https://github.com/zhanatkhanov" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full border border-borderGray bg-white font-medium hover:border-graphite transition-colors">
-                    GitHub профиль
-                </a>
-            </div>
-        </section>
-        
-        <div class="w-full h-px bg-borderGray my-12"></div>
-        
-        <section id="about" class="py-20 reveal">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
-                <div class="md:col-span-4">
-                    <h2 class="text-sm tracking-wide text-textMuted font-semibold mb-2">О себе</h2>
-                    <h3 class="text-3xl md:text-4xl font-bold tracking-tight">Инженерный подход и автоматизация</h3>
-                </div>
-                <div class="md:col-span-8 space-y-6 text-lg text-textMuted leading-relaxed">
-                    <p class="text-graphite font-medium">
-                        Мой фокус - разработка функциональных Telegram ботов, обработка данных и серверная архитектура.
-                    </p>
-                    <p>
-                        Мне интересно создавать удобные интерфейсы внутри мессенджера, автоматизировать процессы и проектировать надежные бэкенд системы.
-                    </p>
-                    <p>
-                        Параллельно с учебой я углубляюсь в Linux, контейнеризацию и работу с различными языками.
-                    </p>
-                </div>
-            </div>
-        </section>
-        
-        <div class="w-full h-px bg-borderGray my-12"></div>
-        
-        <section id="skills" class="py-20 reveal">
-            <div class="mb-12">
-                <h2 class="text-sm tracking-wide text-textMuted font-semibold mb-2">Навыки</h2>
-                <h3 class="text-3xl md:text-4xl font-bold tracking-tight">Стек технологий</h3>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="p-8 rounded-2xl bg-white border border-borderGray flex flex-col justify-between hover:border-graphite/40 transition-all">
-                    <div>
-                        <div class="text-accentBlue font-mono text-sm mb-4">Telegram & Python</div>
-                        <h4 class="text-xl font-bold mb-3">Разработка ботов</h4>
-                        <p class="text-sm text-textMuted leading-relaxed">Python (Aiogram, TeleBot, Telethon), асинхронное программирование, интеграция со сторонними API, создание многошаговых сценариев.</p>
-                    </div>
-                </div>
-                <div class="p-8 rounded-2xl bg-white border border-borderGray flex flex-col justify-between hover:border-graphite/40 transition-all">
-                    <div>
-                        <div class="text-accentBlue font-mono text-sm mb-4">Data & Backend</div>
-                        <h4 class="text-xl font-bold mb-3">Инженерия данных</h4>
-                        <p class="text-sm text-textMuted leading-relaxed">ETL пайплайны, базы данных (PostgreSQL, ClickHouse), Docker, FastAPI, проектирование Rest API и автоматизация.</p>
-                    </div>
-                </div>
-
-                <div class="p-8 rounded-2xl bg-white border border-borderGray flex flex-col justify-between hover:border-graphite/40 transition-all">
-                    <div>
-                        <div class="text-accentBlue font-mono text-sm mb-4">Core & Ops</div>
-                        <h4 class="text-xl font-bold mb-3">Системный базис</h4>
-                        <p class="text-sm text-textMuted leading-relaxed">Уверенное владение Linux (Ubuntu/Debian), Bash, базовое администрирование серверов и деплой приложений.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-        
-        <div class="w-full h-px bg-borderGray my-12"></div>
-        
-        <section id="projects" class="py-20 reveal">
-            <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                    <h2 class="text-sm tracking-wide text-textMuted font-semibold mb-2">Портфолио</h2>
-                    <h3 class="text-3xl md:text-4xl font-bold tracking-tight">Проекты</h3>
-                </div>
-                <a href="https://github.com/zhanatkhanov" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-accentBlue hover:underline inline-flex items-center gap-1">
-                    Смотреть профиль GitHub &rarr;
-                </a>
-            </div>
-
-            <div class="py-16 md:py-24 rounded-2xl bg-white border border-dashed border-borderGray text-center flex flex-col items-center justify-center">
-                <div class="w-16 h-16 bg-milk rounded-full flex items-center justify-center mb-4">
-                    <svg class="w-6 h-6 text-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
-                    </svg>
-                </div>
-                <h4 class="text-xl font-bold mb-2">Здесь пока пусто</h4>
-                <p class="text-textMuted max-w-sm mx-auto">Я навожу порядок, совсем скоро добавлю сюда свои проекты.</p>
-            </div>
-        </section>
-        
-        <div class="w-full h-px bg-borderGray my-12"></div>
-        
-        <section id="contact" class="py-20 mb-20 reveal">
-            <div class="p-10 md:p-16 rounded-3xl bg-graphite text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-                <div>
-                    <h2 class="text-sm tracking-wide text-white/60 font-semibold mb-2">Контакты</h2>
-                    <h3 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">Давайте обсудим сотрудничество</h3>
-                    <p class="text-white/70 max-w-md">Открыт к предложениям по созданию ботов, стажировкам в Data Engineering и Backend разработке.</p>
-                </div>
-                <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-                    <a href="https://t.me/pykpz" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full bg-accentBlue text-white font-medium hover:bg-blue-600 transition-colors text-center">
-                        Telegram
-                    </a>
-                    <a href="https://github.com/zhanatkhanov" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full bg-white/10 text-white font-medium hover:bg-white/20 transition-colors text-center">
-                        GitHub
-                    </a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-    <footer class="border-t border-borderGray py-8 text-center text-sm text-textMuted">
-        <p>&copy; 2026 zhanatkhanov. Все права защищены.</p>
-    </footer>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.reveal').forEach(el => {
-                observer.observe(el);
-            });
-        });
-    </script>
+      </div>
+      <div role="status"><strong id="total">128</strong> <span id="summary">за 7 дней</span></div>
+      <div id="plot">
+        <svg viewBox="0 0 420 130" role="img" aria-label="Заявки по дням с 1 по 7 июня — 8, 16, 12, 24, 18, 21, 29">
+          <path class="grid" d="M0 10H420M0 50H420M0 90H420M0 130H420"/>
+          <polyline points="5,98 73,66 142,82 210,34 278,58 347,46 415,14"/>
+          <circle cx="415" cy="14" r="5"/>
+        </svg>
+        <div id="dates"><span>1 июн</span><span>4 июн</span><span>7 июн</span></div>
+      </div>
+      <small>Демонстрационные данные</small>
+    </figure>
+    </details>
+    <details id="site">
+      <summary>Личный сайт <small>GitHub</small></summary>
+      <p>Портфолио на HTML, CSS и JavaScript. В репозитории доступен исходный код сайта.</p>
+      <a href="https://github.com/zhanatkhanov/3h" target="_blank" rel="noopener noreferrer">Открыть репозиторий 3h ↗</a>
+    </details>
+  </section>
+  <section id="contact">
+    <h2>Контакты</h2>
+    <p>Обсудим задачу или стажировку? Напишите мне в Telegram.</p>
+    <div class="contact-row">
+      <a class="primary" href="https://t.me/pykpx" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3 3 10l7 4 4 7 7-18ZM10 14 21 3"/></svg>@pykpx</a>
+      <button id="copy">Скопировать адрес</button>
+      <span id="feedback" role="status"></span>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 zhanatkhanov</span><a href="https://github.com/zhanatkhanov" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="#top">Наверх ↑</a></footer>
+<dialog aria-label="Поиск и команды">
+  <div class="search">
+    <input aria-label="Поиск по сайту" type="search" autocomplete="off" placeholder="Найти раздел или действие" autofocus>
+    <button id="close" aria-label="Закрыть поиск">×</button>
+  </div>
+  <div id="results"></div>
+  <p id="empty" role="status" hidden>Ничего не найдено. Попробуйте «бот» или «стек».</p>
+</dialog>
 </body>
 </html>
